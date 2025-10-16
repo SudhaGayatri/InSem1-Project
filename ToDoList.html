@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background-color: #eb840f;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-left: 10px;
+      background-color: #2786eb;
+      color: rgb(229, 222, 222);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    li {
+      background: #50de65;
+      margin: 5px auto;
+      padding: 10px;
+      width: 250px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📝 To-Do List</h2>
+
+  <!-- Input box and button -->
+  <input type="text" id="taskInput" placeholder="Enter your task..." />
+  <button onclick="addTask()">Add</button>
+
+  <!-- List to display tasks -->
+  <ul id="taskList"></ul>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const task = input.value.trim();
+      if (task !== "") {
+        tasks.push(task);
+        input.value = "";
+        renderTasks();
+      }
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("taskList");
+      list.innerHTML = tasks
+        .map((t, index) => `<li>${index + 1}. ${t}</li>`)
+        .join("");
+    }
+  </script>
+
+</body>
+</html>
